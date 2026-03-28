@@ -1,0 +1,106 @@
+.navBar {
+    position: fixed;         /* stays at top */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #80aeea;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* center the nav list */
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+.pickBook {
+  position: absolute; /* keep title at left while centering the list */
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 600;
+}
+
+.navLinks {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* navLinks are a flex container, li items don't need inline-block */
+.navLinks li {
+  margin: 0;
+  padding: 0;
+}
+
+/* page area below the fixed navbar */
+.page {
+  min-height: calc(100vh - 60px); /* full viewport minus navbar */
+  display: flex;
+  align-items: center; /* vertical centering */
+  justify-content: center; /* horizontal centering */
+}
+
+.content {
+  /* fixed (constant) size for the text area */
+  height: 400px;          /* fixed height */
+  width: 800px;           /* fixed width */
+  max-width: calc(100vw - 40px); /* fall back on small screens */
+  color: #213547; /* darker text for better contrast on light bg */
+  background: #80aeea; /* requested color */
+  padding: 20px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  overflow: auto; /* keep scroll if content overflows */
+}
+
+.content h2 { margin-top: 0; }
+
+.answerBoard {
+    margin-top: 80px; /* space below fixed navbar */
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.navLinks > li {
+  position: relative; /* position parent li so absolute dropdown is placed relative to it */
+  margin: 0 1.5rem;
+  cursor: pointer;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;          /* just below Genre */
+  left: 0;
+  background: #6eaaf5;
+  list-style: none;
+  padding: 0.5rem 0;
+  margin: 0;
+  min-width: 140px;
+  z-index: 1001;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* show on hover of parent li */
+.navLinks li:hover > .dropdown {
+  display: block;
+}
+
+.dropdown li {
+  padding: 0.4rem 0.8rem;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.dropdown li:hover {
+  background: #5a93dd;
+}
